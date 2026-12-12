@@ -6,7 +6,7 @@ Installation. Create a separate folder, for example Quantum on your desktop. Put
 
 First launch. Open quantum.bat. The program will prompt you to choose the interface language — Russian, English, or Chinese — and set a master password at least eight characters long. This is the most important step, and here’s why: the master password is not stored anywhere. It is not written to a file, not sent to a server, and cannot be recovered. If you forget it, you will lose all your data. So use a long phrase you will definitely remember, and keep it separate from the vault file.
 
-![Screenshot](assets/appworking.png)
+![Screenshot](assets/appwork.png)
 
 After the first launch, three files will appear in the folder: vault.dat — the vault itself, vault.cfg — the selected language, vault.bak — a backup copy created on every save. It only makes sense to back up vault.dat: copy it to a USB drive or a secure cloud.
 
