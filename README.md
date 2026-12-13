@@ -1,14 +1,12 @@
-Quantum is a password manager contained in a single Python file and does not require an internet connection. All your passwords are stored in one encrypted file on your computer, and the only key is the master password you create yourself.
+Quantum is a password manager contained in a single Python file and requires no internet connection. All passwords are stored in one encrypted file on your computer, and the only key is the master password you create.
 
-The only requirement is Python version 3.10 or newer. Download it from https://www.python.org/. When installing on Windows, be sure to check “Add Python to PATH,” otherwise the system will not find the program.
+Requirement: Python 3.10 or newer. Download it from https://www.python.org/. On Windows, check “Add Python to PATH.” Create a separate folder, for example Quantum on your desktop, and put two files in it: main.py and quantum.bat. No installers or libraries are needed.
 
-Installation. Create a separate folder, for example Quantum on your desktop. Put two files in it: main.py and quantum.bat. That’s it. No installers, no libraries.
-
-First launch. Open quantum.bat. The program will prompt you to choose the interface language — Russian, English, or Chinese — and set a master password at least eight characters long. This is the most important step, and here’s why: the master password is not stored anywhere. It is not written to a file, not sent to a server, and cannot be recovered. If you forget it, you will lose all your data. So use a long phrase you will definitely remember, and keep it separate from the vault file.
+First launch: open quantum.bat. The program will ask you to choose the interface language: Russian, English, or Chinese, and set a master password of at least eight characters. The master password is not stored anywhere and cannot be recovered. If you forget it, you will lose all your data. Use a long phrase you will definitely remember and keep it separate from the vault file.
 
 ![Screenshot](assets/appwork.png)
 
-After the first launch, three files will appear in the folder: vault.dat — the vault itself, vault.cfg — the selected language, vault.bak — a backup copy created on every save. It only makes sense to back up vault.dat: copy it to a USB drive or a secure cloud.
+After the first launch, three files will appear in the folder: vault.dat -the vault itself, vault.cfg — the selected language, vault.bak — a backup copy created on every save. It only makes sense to back up vault.dat: copy it to a USB drive or a secure cloud.
 
 After five minutes of inactivity, the program locks and asks for the master password again. You can exit at any time: data is saved to disk immediately after every change, so nothing will be lost.
 
