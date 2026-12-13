@@ -1,10 +1,3 @@
-"""Quantum — encrypted password vault. One file, no external libraries. Run: python main.py
-
-Master password -> scrypt -> two keys -> HMAC-SHA256 stream cipher + HMAC tag (encrypt-then-MAC).
-Vault: vault.dat next to this script (or $PM_VAULT); language is saved in vault.cfg.
-A forgotten master password CANNOT be recovered.
-The cipher is built from standard primitives (fine for learning); for serious use prefer AES-GCM.
-"""
 import codecs, getpass, hashlib, hmac, json, math, os, re, secrets, select, shutil, string, sys, time, unicodedata
 from contextlib import contextmanager
 from datetime import datetime
@@ -13,6 +6,7 @@ from pathlib import Path
 VAULT = Path(os.environ.get("PM_VAULT") or Path(__file__).with_name("vault.dat"))
 CFG = VAULT.with_suffix(".cfg")                                # remembers the chosen language
 LOCK_AFTER, CLIP_SECONDS, MIN_MASTER = 300, 20, 8              # seconds, seconds, chars
+ASK_LANGUAGE_EVERY_START = True                                # False: ask only on the very first launch
 FPS, FLOW_SPEED, FLOW_PERIOD = 30, 0.5, 8                      # splash animation
 CYAN, BLUE, GRAY = (64, 224, 255), (41, 98, 255), (125, 125, 135)    # theme
 RED, YELLOW, GREEN = (255, 90, 90), (255, 200, 60), (80, 220, 140)   # status colours
@@ -26,7 +20,8 @@ LOGO = [
 ]
 
 # ---------------------------------------------------------------- translations: (Russian, English, Chinese)
-LANG, LANGS, NAMES = "ru", {"ru": 0, "en": 1, "zh": 2}, ["Русский", "English", "中文"]   # Russian by default
+LANG, LANGS, NAMES = "en", {"ru": 0, "en": 1, "zh": 2}, ["Русский", "English", "中國人"]   # English by default
+ORDER = ["en", "ru", "zh"]                                     # order of the language menu
 TEXT = {
     "tagline": ("зашифровано  ·  локально  ·  только ваше", "encrypted  ·  local  ·  yours", "加密  ·  本地  ·  属于你"),
     "press": ("Нажмите Enter, чтобы продолжить...", "Press Enter to continue...", "按 Enter 键继续..."),
@@ -427,12 +422,12 @@ def pick(v):
 
 def pick_language():
     global LANG
-    for i, name in enumerate(NAMES, 1):
-        say(f"{paint(str(i), CYAN, True)}  {name}")
+    for i, code in enumerate(ORDER, 1):
+        say(f"{paint(str(i), CYAN, True)}  {NAMES[LANGS[code]]}")
     say()
-    choice = ask(f"1-3  [{LANGS[LANG] + 1}]")
+    choice = ask(f"1-3  [{ORDER.index(LANG) + 1}]")
     if choice in ("1", "2", "3"):
-        LANG = list(LANGS)[int(choice) - 1]
+        LANG = ORDER[int(choice) - 1]
     try:
         CFG.write_text(LANG)
     except OSError:
@@ -637,8 +632,9 @@ def login(v=None, note=None):
 
 
 def draw_home(v):
-    screen(len(MENU) + 7)
+    screen(len(MENU) + 8)
     say(wordmark())
+    say()
     say(paint("● ", GREEN) + paint(t("status", len(v.entries)), GRAY))
     say()
     for i, label in [*enumerate((t(m[0]) for m in MENU), 1), (0, t("m_exit"))]:
@@ -650,8 +646,8 @@ def main():
     go_fullscreen()
     first_run = not load_language()
     splash()
-    if first_run:  # first launch: choose the language (Enter keeps Russian)
-        banner("Язык  ·  Language  ·  语言", 8, mark=False)
+    if first_run or ASK_LANGUAGE_EVERY_START:  # choose the language (Enter keeps the current one)
+        banner("Language  ·  Язык  ·  语言", 8, mark=False)
         pick_language()
     vault, last = login(), time.monotonic()
     while True:
