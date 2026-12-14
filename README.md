@@ -1,4 +1,4 @@
-Quantum is a password manager contained in a single Python file and requires no internet connection. All passwords are stored in one encrypted file on your computer, and the only key is the master password you create.
+Quantum is a password manager that requires no internet connection. All passwords are stored in one encrypted file on your computer, and the only key is the master password you create.
 
 Requirement: Python 3.10 or newer. Download it from https://www.python.org/. On Windows, check “Add Python to PATH.” Create a separate folder, for example Quantum on your desktop, and put two files in it: main.py and quantum.bat. No installers or libraries are needed.
 
